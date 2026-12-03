@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from humanized_input.fit import compare, fit_profile, load_recording
+from simulated_users.fit import compare, fit_profile, load_recording
 
 
 def main():

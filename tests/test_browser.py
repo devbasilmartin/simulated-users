@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from humanized_input import BUILTIN_PROFILES, audit
-from humanized_input.session import user_session
+from simulated_users import BUILTIN_PROFILES, audit
+from simulated_users.session import user_session
 
 PAGE = (Path(__file__).parent.parent / "examples" / "signup.html").resolve().as_uri()
 

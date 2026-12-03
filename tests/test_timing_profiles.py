@@ -3,10 +3,10 @@ import statistics
 
 import pytest
 
-from humanized_input.ax import AXItem, flatten
-from humanized_input.profiles import BUILTIN_PROFILES, Profile, load_profile
-from humanized_input.screen_reader import describe
-from humanized_input.timing import Humanizer, apply_plan
+from simulated_users.ax import AXItem, flatten
+from simulated_users.profiles import BUILTIN_PROFILES, Profile, load_profile
+from simulated_users.screen_reader import describe
+from simulated_users.timing import Humanizer, apply_plan
 
 
 @pytest.mark.parametrize("name", list(BUILTIN_PROFILES))

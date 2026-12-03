@@ -49,8 +49,8 @@ backend only types into the target app and pulls it back to the front if
 focus wanders.
 
 ```python
-from humanized_input import PrintSpeech
-from humanized_input.desktop import desktop_session
+from simulated_users import PrintSpeech
+from simulated_users.desktop import desktop_session
 
 with desktop_session("novice", title=r".*Notepad$", launch=["notepad.exe"], speech=PrintSpeech()) as user:
     user.type("Hello from a simulated user.")
@@ -73,7 +73,7 @@ the keystrokes are real, NVDA announces everything just as it would for a
 person. Open *NVDA menu → Tools → Speech viewer* to compare what NVDA says with
 our transcript; the differences are a good way to learn how NVDA works. To
 have NVDA speak our transcript in its own voice, use `--nvda path\to\nvdaControllerClient.dll`
-(see [`nvda.py`](humanized_input/nvda.py)).
+(see [`nvda.py`](simulated_users/nvda.py)).
 
 **Limits.** Windows blocks a normal process from sending keys to an admin
 (elevated) window, so run Python as admin to test admin apps. UAC prompts and
@@ -87,7 +87,7 @@ Automation; WinForms, WPF, WinUI, Qt and Chromium/Electron apps expose a lot.
    and three distances. Download the JSON at the end. More rounds fit better.
 2. `python examples/fit_my_pointer.py pointer-recording.json --save profiles/me.yaml`
 
-[`fit.py`](humanized_input/fit.py) measures the recording (Fitts's law
+[`fit.py`](simulated_users/fit.py) measures the recording (Fitts's law
 intercept and slope, click scatter, path bow, pause before pressing, hold
 time, drift while held). It then tunes the pointer fields until the
 simulated user, clicking the same targets from the same start points,
@@ -98,11 +98,11 @@ from a real hand.
 
 ## Many users, and users who change
 
-The built-in profiles are averages. [`population.py`](humanized_input/population.py)
+The built-in profiles are averages. [`population.py`](simulated_users/population.py)
 turns them into many different users, each a normal `Profile`:
 
 ```python
-from humanized_input.population import emphasize, fatigued, practiced, sample_population
+from simulated_users.population import emphasize, fatigued, practiced, sample_population
 
 emphasize(profile, +1)      # rushing: ~0.76x the time, ~1.7x the errors
 emphasize(profile, -1)      # careful: ~1.3x the time, ~0.6x the errors
@@ -147,8 +147,8 @@ wait, 4x faster than life), `--headed` (show the browser).
 ## Writing your own script
 
 ```python
-from humanized_input import audit, load_profile, PrintSpeech
-from humanized_input.session import user_session
+from simulated_users import audit, load_profile, PrintSpeech
+from simulated_users.session import user_session
 
 with user_session("https://example.org/signup", load_profile("novice"), speech=PrintSpeech()) as user:
     user.read_page()                     # listen to the whole page once
@@ -182,7 +182,7 @@ expert           100%   100%   100%   100%   100%   100%
 motor             55%    90%    92%    94%    95%    96%
 ```
 
-How [`pointer.py`](humanized_input/pointer.py) models a hand:
+How [`pointer.py`](simulated_users/pointer.py) models a hand:
 
 1. **Fitts's law** sets the movement time, `a + b*log2(D/W + 1)`, so small,
    far targets take longer. `pointer_a_s` / `pointer_b_s` in the profile.
@@ -204,17 +204,17 @@ normal stream of `mousemove`, `mousedown` and `mouseup` events.
 
 | File | Concept |
 |---|---|
-| [`profiles.py`](humanized_input/profiles.py) | What makes users different: typing speed, speech rate, how much they listen before skipping, reaction/think time, navigation strategy. |
-| [`timing.py`](humanized_input/timing.py) | Log-normal keystroke intervals, typos on neighbouring keys with delayed noticing and backspacing, listening time from speech rate. A `VirtualClock` adds up time without waiting; `RealClock` really waits. |
-| [`ax.py`](humanized_input/ax.py) | Reads Chromium's **accessibility tree** over the DevTools Protocol. This is what screen readers actually consume, not the HTML. |
-| [`pointer.py`](humanized_input/pointer.py) | Mouse movement: Fitts's law timing, minimum-jerk submovements, corrective moves, curved paths, click scatter, tremor. |
-| [`fit.py`](humanized_input/fit.py) | Measure recorded clicks and fit a profile's pointer fields to them by simulation. |
-| [`population.py`](humanized_input/population.py) | Speed-accuracy trade-off, a population of different users, practice and fatigue. |
-| [`backends/`](humanized_input/backends/__init__.py) | The small interface (snapshot, focused, press) that lets the same user drive a browser ([`browser.py`](humanized_input/backends/browser.py)) or a Windows app ([`windows_uia.py`](humanized_input/backends/windows_uia.py): UI Automation to AXItems, [`win_input.py`](humanized_input/backends/win_input.py): SendInput keystrokes and mouse). |
-| [`desktop.py`](humanized_input/desktop.py) | Launch or attach to a Windows app by window title. |
-| [`screen_reader.py`](humanized_input/screen_reader.py) | A virtual screen reader: browse mode (virtual cursor, quick-nav keys H/F/B/K/D), focus mode (Tab), NVDA-style phrasing, live-region announcements, a transcript. |
-| [`user.py`](humanized_input/user.py) | The simulated user. Finds things only by what it hears, with fallback to line-by-line reading and "guessing from nearby text" like real users. |
-| [`audit.py`](humanized_input/audit.py) | Simple checks tied to what the user heard. |
+| [`profiles.py`](simulated_users/profiles.py) | What makes users different: typing speed, speech rate, how much they listen before skipping, reaction/think time, navigation strategy. |
+| [`timing.py`](simulated_users/timing.py) | Log-normal keystroke intervals, typos on neighbouring keys with delayed noticing and backspacing, listening time from speech rate. A `VirtualClock` adds up time without waiting; `RealClock` really waits. |
+| [`ax.py`](simulated_users/ax.py) | Reads Chromium's **accessibility tree** over the DevTools Protocol. This is what screen readers actually consume, not the HTML. |
+| [`pointer.py`](simulated_users/pointer.py) | Mouse movement: Fitts's law timing, minimum-jerk submovements, corrective moves, curved paths, click scatter, tremor. |
+| [`fit.py`](simulated_users/fit.py) | Measure recorded clicks and fit a profile's pointer fields to them by simulation. |
+| [`population.py`](simulated_users/population.py) | Speed-accuracy trade-off, a population of different users, practice and fatigue. |
+| [`backends/`](simulated_users/backends/__init__.py) | The small interface (snapshot, focused, press) that lets the same user drive a browser ([`browser.py`](simulated_users/backends/browser.py)) or a Windows app ([`windows_uia.py`](simulated_users/backends/windows_uia.py): UI Automation to AXItems, [`win_input.py`](simulated_users/backends/win_input.py): SendInput keystrokes and mouse). |
+| [`desktop.py`](simulated_users/desktop.py) | Launch or attach to a Windows app by window title. |
+| [`screen_reader.py`](simulated_users/screen_reader.py) | A virtual screen reader: browse mode (virtual cursor, quick-nav keys H/F/B/K/D), focus mode (Tab), NVDA-style phrasing, live-region announcements, a transcript. |
+| [`user.py`](simulated_users/user.py) | The simulated user. Finds things only by what it hears, with fallback to line-by-line reading and "guessing from nearby text" like real users. |
+| [`audit.py`](simulated_users/audit.py) | Simple checks tied to what the user heard. |
 
 ### Key concepts to study
 

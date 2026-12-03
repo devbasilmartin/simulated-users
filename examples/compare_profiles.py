@@ -11,8 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from humanized_input import BUILTIN_PROFILES, PrintSpeech, RealClock, VirtualClock, audit
-from humanized_input.session import user_session
+from simulated_users import BUILTIN_PROFILES, PrintSpeech, RealClock, VirtualClock, audit
+from simulated_users.session import user_session
 
 PAGE = (Path(__file__).parent / "signup.html").resolve().as_uri()
 

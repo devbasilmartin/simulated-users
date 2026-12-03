@@ -1,6 +1,6 @@
 """Start or attach to a Windows desktop app and hand you a SimulatedUser.
 
-    from humanized_input.desktop import desktop_session
+    from simulated_users.desktop import desktop_session
 
     with desktop_session("expert", launch=["notepad.exe"], title=r".*Notepad") as user:
         user.sr.read_window()

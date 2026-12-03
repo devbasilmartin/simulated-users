@@ -17,9 +17,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from humanized_input import BUILTIN_PROFILES, PrintSpeech, RealClock, SimulatedUser, audit  # noqa: E402
-from humanized_input.backends.windows_uia import WindowsUIABackend  # noqa: E402
-from humanized_input.desktop import find_window  # noqa: E402
+from simulated_users import BUILTIN_PROFILES, PrintSpeech, RealClock, SimulatedUser, audit  # noqa: E402
+from simulated_users.backends.windows_uia import WindowsUIABackend  # noqa: E402
+from simulated_users.desktop import find_window  # noqa: E402
 
 
 def main():

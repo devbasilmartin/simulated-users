@@ -13,8 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from humanized_input import BUILTIN_PROFILES, Humanizer, PointerPlanner, RealClock, Rect
-from humanized_input.pointer import click_landed
+from simulated_users import BUILTIN_PROFILES, Humanizer, PointerPlanner, RealClock, Rect
+from simulated_users.pointer import click_landed
 
 SIZES = [8, 12, 16, 24, 32, 44]
 
@@ -32,7 +32,7 @@ def table(trials: int):
 
 
 def browser_demo(profile_name: str, real: float, headed: bool):
-    from humanized_input.session import user_session
+    from simulated_users.session import user_session
 
     buttons = "".join(
         f'<button style="position:absolute;left:{120 + i * 110}px;top:{150 + (i % 2) * 120}px;'
