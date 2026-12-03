@@ -1,8 +1,12 @@
-# Humanized Input
+# Simulated Users
 
-A study project for writing Python scripts that **use web pages and Windows
-desktop apps the way screen reader users do**: they navigate only by what they hear, they follow a
-**profile** (expert, novice, motor-impaired...), and they type and pause with
+[![tests](https://github.com/devbasilmartin/simulated-users/actions/workflows/tests.yml/badge.svg)](https://github.com/devbasilmartin/simulated-users/actions/workflows/tests.yml)
+
+Accessibility testing with simulated people. Python scripts **use web pages and
+Windows desktop apps the way real users do**: screen reader users who navigate
+only by what they hear, and mouse users whose pointing follows Fitts's law,
+with tremor for motor-impaired profiles. Each user follows a **profile**
+(expert, novice, motor-impaired...) and types, points and pauses with
 **human-like timing**.
 
 The practical use is accessibility testing. Instead of asking "does this CSS
@@ -257,3 +261,14 @@ and how they make mistakes. It is meant for testing sites and apps you own
 or are authorized to test. It is not designed for, and should not be used
 for, getting around bot detection, CAPTCHAs, or rate limits, or for posing as
 real people on services.
+
+## Related work
+
+I also contribute to two open-source accessibility projects:
+[NVDA](https://github.com/nvaccess/nvda), the free Windows screen reader this
+project's phrasing follows, and [Cboard](https://github.com/cboard-org/cboard),
+a web app for people who communicate with picture symbols.
+
+## License
+
+[MIT](LICENSE)
