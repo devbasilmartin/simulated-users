@@ -5,13 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from humanized_input import BUILTIN_PROFILES, SimulatedUser
-from humanized_input.ax import AXItem
-from humanized_input.backends import Backend
-from humanized_input.backends.win_input import normalise_point
-from humanized_input.pointer import PointerPlanner, Rect, click_landed, min_jerk, pointer_path
-from humanized_input.profiles import Profile
-from humanized_input.timing import Humanizer
+from simulated_users import BUILTIN_PROFILES, SimulatedUser
+from simulated_users.ax import AXItem
+from simulated_users.backends import Backend
+from simulated_users.backends.win_input import normalise_point
+from simulated_users.pointer import PointerPlanner, Rect, click_landed, min_jerk, pointer_path
+from simulated_users.profiles import Profile
+from simulated_users.timing import Humanizer
 
 
 def planner(name="intermediate", seed=0):
@@ -156,7 +156,7 @@ def test_motor_user_sometimes_misses_a_tiny_button():
 
 
 def test_mouse_click_in_the_browser():
-    from humanized_input.session import user_session
+    from simulated_users.session import user_session
 
     page = (Path(__file__).parent.parent / "examples" / "signup.html").resolve().as_uri()
     try:

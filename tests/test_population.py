@@ -2,10 +2,10 @@ import statistics
 
 import pytest
 
-from humanized_input import BUILTIN_PROFILES, SimulatedUser
-from humanized_input.pointer import PointerPlanner, Rect, click_landed
-from humanized_input.population import emphasize, fatigued, individual, practiced, sample_population
-from humanized_input.timing import Humanizer
+from simulated_users import BUILTIN_PROFILES, SimulatedUser
+from simulated_users.pointer import PointerPlanner, Rect, click_landed
+from simulated_users.population import emphasize, fatigued, individual, practiced, sample_population
+from simulated_users.timing import Humanizer
 
 from test_desktop import FakeSignupApp
 

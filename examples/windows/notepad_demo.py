@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from humanized_input import BUILTIN_PROFILES, PrintSpeech  # noqa: E402
-from humanized_input.desktop import desktop_session  # noqa: E402
+from simulated_users import BUILTIN_PROFILES, PrintSpeech  # noqa: E402
+from simulated_users.desktop import desktop_session  # noqa: E402
 
 TEXT = "Shopping list: milk, eggs, bread and a new pair of headphones."
 

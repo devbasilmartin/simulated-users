@@ -7,22 +7,22 @@ flow runs against a tiny in-memory "app".
 
 import pytest
 
-from humanized_input import BUILTIN_PROFILES, SimulatedUser, audit
-from humanized_input.ax import AXItem
-from humanized_input.backends import Backend
-from humanized_input.backends.win_input import (
+from simulated_users import BUILTIN_PROFILES, SimulatedUser, audit
+from simulated_users.ax import AXItem
+from simulated_users.backends import Backend
+from simulated_users.backends.win_input import (
     KEYEVENTF_KEYUP,
     KEYEVENTF_UNICODE,
     VK,
     plan_key,
 )
-from humanized_input.backends.windows_uia import (
+from simulated_users.backends.windows_uia import (
     SELECTION_ITEM_PATTERN,
     TOGGLE_PATTERN,
     VALUE_PATTERN,
     flatten_uia,
 )
-from humanized_input.screen_reader import describe
+from simulated_users.screen_reader import describe
 
 # --- SendInput key planning -------------------------------------------------
 

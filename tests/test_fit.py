@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from humanized_input import BUILTIN_PROFILES
-from humanized_input.fit import FITTED, Trial, compare, fit_profile, load_recording, measure, simulate
-from humanized_input.pointer import Rect
+from simulated_users import BUILTIN_PROFILES
+from simulated_users.fit import FITTED, Trial, compare, fit_profile, load_recording, measure, simulate
+from simulated_users.pointer import Rect
 
 
 def ring_geometry(widths=(12, 24, 48), distances=(150, 300, 500), n=9):

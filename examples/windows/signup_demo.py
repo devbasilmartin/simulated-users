@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from humanized_input import BUILTIN_PROFILES, PrintSpeech, RealClock, audit  # noqa: E402
-from humanized_input.desktop import desktop_session  # noqa: E402
+from simulated_users import BUILTIN_PROFILES, PrintSpeech, RealClock, audit  # noqa: E402
+from simulated_users.desktop import desktop_session  # noqa: E402
 
 FORM = Path(__file__).with_name("signup_form.ps1")
 LAUNCH = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(FORM)]
@@ -30,10 +30,10 @@ TITLE = r"^(Sign up|Welcome) - Example Library$"
 
 def make_speech(args):
     if args.nvda:
-        from humanized_input.nvda import NvdaSpeech
+        from simulated_users.nvda import NvdaSpeech
         return NvdaSpeech(args.nvda)
     if args.tts:
-        from humanized_input.screen_reader import Pyttsx3Speech
+        from simulated_users.screen_reader import Pyttsx3Speech
         return Pyttsx3Speech()
     return PrintSpeech() if args.speak else None
 
