@@ -4,6 +4,8 @@ Each test here writes a small test file into a temporary project and runs pytest
 it in a separate process, the way another project would use the plugin.
 """
 
+import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -13,6 +15,27 @@ from simulated_users.session import user_session
 pytest_plugins = ["pytester"]
 
 PAGE = (Path(__file__).parent.parent / "examples" / "signup.html").resolve().as_uri()
+
+
+def _playwright_browsers_dir() -> str:
+    """Where `playwright install` put Chromium, worked out before pytester fakes HOME."""
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        return os.environ["PLAYWRIGHT_BROWSERS_PATH"]
+    if sys.platform == "win32":
+        return str(Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "ms-playwright")
+    if sys.platform == "darwin":
+        return str(Path.home() / "Library" / "Caches" / "ms-playwright")
+    return str(Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ms-playwright")
+
+
+BROWSERS_DIR = _playwright_browsers_dir()
+
+
+@pytest.fixture(autouse=True)
+def _real_browsers_dir(monkeypatch):
+    # pytester gives the inner run a temporary HOME; on Linux Playwright looks for
+    # Chromium under HOME, so point it back at the real install.
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", BROWSERS_DIR)
 
 
 @pytest.fixture(scope="module")
