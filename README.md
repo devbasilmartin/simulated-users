@@ -286,6 +286,12 @@ I also contribute to two open-source accessibility projects:
 project's phrasing follows, and [Cboard](https://github.com/cboard-org/cboard),
 a web app for people who communicate with picture symbols.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, running the tests and
+how pull requests work. Open work is tracked in
+[issues](https://github.com/devbasilmartin/simulated-users/issues).
+
 ## License
 
 [MIT](LICENSE)
