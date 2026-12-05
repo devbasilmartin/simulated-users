@@ -48,6 +48,13 @@ def test_metadata_names_the_project_and_python_version(wheel):
     assert meta["License-Expression"] == "MIT" or meta["License"] == "MIT"
 
 
+def test_wheel_registers_the_pytest_plugin(wheel):
+    (name,) = [n for n in wheel.namelist() if n.endswith(".dist-info/entry_points.txt")]
+    entry_points = wheel.read(name).decode()
+    assert "[pytest11]" in entry_points
+    assert "simulated_users.pytest_plugin" in entry_points
+
+
 def test_metadata_requires_the_runtime_libraries(wheel):
     requires = " ".join(metadata(wheel).get_all("Requires-Dist"))
     for lib in ("playwright", "pyyaml", "uiautomation"):

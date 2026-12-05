@@ -29,6 +29,9 @@ demo = ["pillow>=10.1"]          # examples/make_demo_gif.py
 speech = ["pyttsx3"]             # Pyttsx3Speech: real text-to-speech
 dev = ["pytest>=8", "pillow>=10.1"]
 
+[project.entry-points.pytest11]
+simulated_users = "simulated_users.pytest_plugin"   # the simulated_user fixture
+
 [project.urls]
 Homepage = "https://github.com/devbasilmartin/simulated-users"
 Issues = "https://github.com/devbasilmartin/simulated-users/issues"
