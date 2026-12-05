@@ -289,7 +289,8 @@ a web app for people who communicate with picture symbols.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, running the tests and
-how pull requests work. Open work is tracked in
+how pull requests work. [ROADMAP.md](ROADMAP.md) shows what's planned, and
+open work is tracked in
 [issues](https://github.com/devbasilmartin/simulated-users/issues).
 
 ## License
