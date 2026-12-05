@@ -45,7 +45,7 @@ sends **real keystrokes** through `SendInput`, held down and spaced out like a
 person's.
 
 ```powershell
-pip install -r requirements.txt          # installs uiautomation on Windows
+pip install -e ".[dev]"                  # installs uiautomation on Windows
 python examples\windows\signup_demo.py --speak                  # WinForms sign-up app, every profile
 python examples\windows\notepad_demo.py --profile novice        # human typing in Notepad, a dialog announced
 python examples\windows\explore_window.py --title "Calculator" --tab 10
@@ -141,8 +141,18 @@ Novice learning curve (power law of practice):
 
 ## Setup (browser)
 
+Install it as a package straight from GitHub:
+
 ```bash
-pip install -r requirements.txt
+pip install "git+https://github.com/devbasilmartin/simulated-users"
+playwright install chromium
+```
+
+Or clone the repo to run the examples and tests (`.[dev]` adds pytest and
+Pillow; `.[speech]` adds real text-to-speech):
+
+```bash
+pip install -e ".[dev]"
 playwright install chromium   # skip if you already have Chromium; or set CHROMIUM_PATH
 python examples/compare_profiles.py --speak   # print everything the "screen reader" says
 python -m pytest
