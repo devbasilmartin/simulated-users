@@ -14,6 +14,13 @@ selector exist?", you ask "can a novice screen reader user sign up, and how
 long does it take them?" Bugs like an unlabelled field show up as a user who
 can't find something, rather than as a lint warning.
 
+![A simulated novice screen reader user signs up for a library account. Each frame shows the page and, below it, what the virtual screen reader said (white) or what the user did and the test found (amber). The user guesses the library card field from nearby text because it has no accessible name, finishes in 81 simulated seconds, and the run reports three accessibility issues.](docs/demo.gif)
+
+*A novice screen reader user signing up, recorded with
+[`examples/make_demo_gif.py`](examples/make_demo_gif.py). White captions are
+what the virtual screen reader said; amber ones are what the user did and what
+the test found.*
+
 ```
 $ python examples/compare_profiles.py
 Profile 'expert': 25.9s simulated
