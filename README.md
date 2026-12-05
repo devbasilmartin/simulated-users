@@ -178,6 +178,32 @@ with user_session("https://example.org/signup", load_profile("novice"), speech=P
 
 Custom profiles go in JSON or YAML; see [`profiles/example.yaml`](profiles/example.yaml).
 
+## Testing your own site with pytest
+
+Installing the package adds a `simulated_user` fixture to pytest, with no
+`conftest.py` needed. Call it with a URL and a profile to get a user on that page:
+
+```python
+import pytest
+
+@pytest.mark.parametrize("profile", ["expert", "novice", "motor"])
+def test_people_can_sign_up(simulated_user, profile):
+    user = simulated_user("http://localhost:8000/signup", profile, seed=1)
+    assert user.fill("Email", "me@example.org")
+    assert user.check("I agree")
+    assert user.press("Create account"), user.report.summary()
+
+def test_a_novice_signs_up_in_under_90_seconds(simulated_user):
+    user = simulated_user("http://localhost:8000/signup", "novice", seed=1)
+    user.fill("Email", "me@example.org")
+    user.press("Create account")
+    assert user.report.elapsed < 90, user.report.summary()
+```
+
+`elapsed` is simulated time, so the test itself runs in seconds. All tests
+share one browser and each user gets a fresh page; `seed` makes a run
+repeatable. Add `--sim-headed` to watch the browser.
+
 ## Mouse input
 
 Low-vision, motor-impaired and sighted users use a mouse too. `user.click()`
