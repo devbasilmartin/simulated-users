@@ -6,6 +6,7 @@ from .population import emphasize, fatigued, individual, practiced, sample_popul
 from .profiles import BUILTIN_PROFILES, Profile, load_profile
 from .screen_reader import PrintSpeech, Speech, VirtualScreenReader, describe
 from .timing import Humanizer, RealClock, VirtualClock
+from .run_report import build_report, write_report
 from .user import SessionReport, SimulatedUser
 from .backends import Backend
 
@@ -13,6 +14,6 @@ __all__ = [
     "BUILTIN_PROFILES", "Backend", "Humanizer", "Issue", "PointerPlanner", "PrintSpeech", "Profile",
     "RealClock", "Rect",
     "SessionReport", "SimulatedUser", "Speech", "VirtualClock", "VirtualScreenReader",
-    "audit", "describe", "emphasize", "fatigued", "individual", "load_profile", "practiced",
-    "sample_population",
+    "audit", "build_report", "describe", "emphasize", "fatigued", "individual", "load_profile", "practiced",
+    "sample_population", "write_report",
 ]

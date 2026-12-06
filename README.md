@@ -158,6 +158,9 @@ python examples/compare_profiles.py --speak   # print everything the "screen rea
 python -m pytest
 ```
 
+Add `--report out.html` (or `out.json`) to save the goals, timings, transcript and
+accessibility issues as one self-contained file. CI can upload it as a build artifact.
+
 Useful flags on the example: `--profiles expert novice`, `--real 4` (actually
 wait, 4x faster than life), `--headed` (show the browser).
 
