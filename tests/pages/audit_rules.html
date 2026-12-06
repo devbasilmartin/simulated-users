@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Audit rules - test page</title>
+  <style>
+    body { font: 16px/20px sans-serif; }
+    section { margin: 40px 0; }
+    .tiny { width: 16px; height: 16px; padding: 0; border: 0; margin: 0; }
+    .big { width: 120px; height: 32px; }
+    .row { display: flex; gap: 2px; }
+    .hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    label { display: inline-block; padding: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Audit rules</h1>
+
+    <section>
+      <p>Enter a valid phone number.</p> <!-- BUG: error outside a live region -->
+      <div role="alert">Enter a valid email address.</div>
+      <div role="status"><p>Postcode is required.</p></div>
+      <div aria-live="polite"><span>Invalid date.</span></div>
+      <p>We will never share your details.</p>
+    </section>
+
+    <section class="row">
+      <button class="tiny" aria-label="Bold"></button>   <!-- BUG: small and crowded -->
+      <button class="tiny" aria-label="Italic"></button> <!-- BUG: small and crowded -->
+    </section>
+
+    <section><button class="tiny" aria-label="Lonely"></button></section>
+
+    <section class="row">
+      <button class="big">Save</button>
+      <button class="big">Cancel</button>
+    </section>
+
+    <section><p>Read the <a href="#">terms</a> and the <a href="#">rules</a> first.</p></section>
+
+    <section class="row">
+      <label><input type="checkbox"> News</label><label><input type="checkbox"> Offers</label>
+    </section>
+
+    <section class="row">
+      <input type="checkbox" class="hidden" aria-label="Styled">
+      <button class="tiny" aria-label="Off one" disabled></button>
+      <button class="tiny" aria-label="Off two" disabled></button>
+    </section>
+  </main>
+</body>
+</html>

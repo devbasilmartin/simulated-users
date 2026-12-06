@@ -62,4 +62,5 @@ def test_unlabelled_field_is_found_only_by_guessing():
 def test_audit_finds_the_planted_bugs():
     with _session(BUILTIN_PROFILES["expert"]) as user:
         rules = sorted(i.rule for i in audit(user.sr.title, user.sr.items))
-    assert rules == ["heading-skip", "unnamed-control", "unnamed-control"]
+    assert rules == ["heading-skip", "small-target", "small-target", "small-target",  # the stacked menu links
+                     "unnamed-control", "unnamed-control"]

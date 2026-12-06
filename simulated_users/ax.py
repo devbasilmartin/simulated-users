@@ -35,6 +35,22 @@ FORM_FIELD_ROLES = {
 INTERACTIVE_ROLES = FORM_FIELD_ROLES | {"link", "button", "menuitem", "tab"}
 LIVE_ROLES = {"alert", "status", "log"}
 
+# Run on a control: where can it be clicked, and is it a link inside a sentence?
+_MEASURE_JS = r"""function () {
+  // Clicking a wrapping label ticks the box, so the label is part of the target.
+  const label = this.matches('input[type=checkbox], input[type=radio]') && this.closest('label');
+  const r = (label || this).getBoundingClientRect();
+  let inline = false;
+  if (this.matches('a, [role=link]') && getComputedStyle(this).display === 'inline') {
+    let block = this.parentElement;
+    while (block.parentElement && getComputedStyle(block).display === 'inline') block = block.parentElement;
+    const rest = block.cloneNode(true);
+    rest.querySelectorAll('a, [role=link], script, style').forEach((e) => e.remove());
+    inline = /\p{L}/u.test(rest.textContent);
+  }
+  return [r.x, r.y, r.width, r.height, inline];
+}"""
+
 _STATE_PROPS = ("required", "invalid", "disabled", "expanded", "checked",
                 "pressed", "selected", "readonly")
 
@@ -50,6 +66,10 @@ class AXItem:
     focusable: bool = False
     live: bool = False
     child_count: int = 0
+    # Click target as (x, y, width, height) in CSS pixels, for browser controls.
+    # Not part of equality: it changes when the page scrolls.
+    rect: tuple[float, float, float, float] | None = field(default=None, compare=False)
+    inline: bool = field(default=False, compare=False)  # a link inside a sentence
 
     @property
     def is_interactive(self) -> bool:
@@ -141,7 +161,26 @@ class AXReader:
 
     def snapshot(self) -> tuple[str, list[AXItem]]:
         nodes = self.cdp.send("Accessibility.getFullAXTree")["nodes"]
-        return flatten(nodes)
+        title, items = flatten(nodes)
+        for item in items:
+            if item.is_interactive and item.backend_id is not None:
+                self._measure(item)
+        self.cdp.send("Runtime.releaseObjectGroup", {"objectGroup": "measure"})
+        return title, items
+
+    def _measure(self, item: AXItem) -> None:
+        """Fill in item.rect and item.inline without scrolling the page."""
+        try:
+            node = self.cdp.send("DOM.resolveNode",
+                                 {"backendNodeId": item.backend_id, "objectGroup": "measure"})
+            res = self.cdp.send("Runtime.callFunctionOn", {
+                "objectId": node["object"]["objectId"], "functionDeclaration": _MEASURE_JS,
+                "returnByValue": True})
+        except Exception:
+            return  # the element vanished after the tree was read
+        value = res.get("result", {}).get("value")
+        if value:
+            item.rect, item.inline = tuple(value[:4]), value[4]
 
     def focused(self) -> AXItem | None:
         res = self.cdp.send("Runtime.evaluate", {"expression": "document.activeElement"})
