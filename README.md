@@ -34,6 +34,8 @@ Accessibility issues on the page:
   - [heading-skip] Heading jumps from level 1 to 3.  (heard as: "Your details, heading, level 3")
   - [unnamed-control] A textbox has no accessible name.  (heard as: "edit, blank")
   - [unnamed-control] A button has no accessible name.  (heard as: "button")
+  - [small-target] link 'Home' is 39 by 17 pixels and crowded; ...  (heard as: "link, Home")
+  ...
 ```
 
 ## Windows desktop apps
@@ -257,7 +259,7 @@ normal stream of `mousemove`, `mousedown` and `mouseup` events.
 | [`desktop.py`](simulated_users/desktop.py) | Launch or attach to a Windows app by window title. |
 | [`screen_reader.py`](simulated_users/screen_reader.py) | A virtual screen reader: browse mode (virtual cursor, quick-nav keys H/F/B/K/D), focus mode (Tab), NVDA-style phrasing, live-region announcements, a transcript. |
 | [`user.py`](simulated_users/user.py) | The simulated user. Finds things only by what it hears, with fallback to line-by-line reading and "guessing from nearby text" like real users. |
-| [`audit.py`](simulated_users/audit.py) | Simple checks tied to what the user heard. |
+| [`audit.py`](simulated_users/audit.py) | Simple checks tied to what the user heard. On web pages these include `silent-error` (error wording outside a live region) and `small-target` (a crowded control under 24 by 24 CSS pixels, WCAG 2.5.8). |
 
 ### Key concepts to study
 
