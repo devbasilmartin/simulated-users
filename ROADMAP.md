@@ -17,8 +17,8 @@ Ideas and help are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 Make simulated users easy to run from another project's test suite and CI.
 [Milestone](https://github.com/devbasilmartin/simulated-users/milestone/1)
 
-- [ ] A pytest fixture, so other projects can write "can a novice sign up?" tests ([#11](https://github.com/devbasilmartin/simulated-users/issues/11))
-- [ ] HTML and JSON reports of each run, for CI ([#12](https://github.com/devbasilmartin/simulated-users/issues/12))
+- [x] A pytest fixture, so other projects can write "can a novice sign up?" tests ([#11](https://github.com/devbasilmartin/simulated-users/issues/11))
+- [x] HTML and JSON reports of each run, for CI ([#12](https://github.com/devbasilmartin/simulated-users/issues/12))
 - [ ] Published on PyPI ([#13](https://github.com/devbasilmartin/simulated-users/issues/13))
 
 ## 0.3: Closer to real users
